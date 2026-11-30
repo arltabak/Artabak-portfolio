@@ -303,3 +303,4 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 @media (max-width: 760px) { .nav { gap: 4px 14px; } }
 /* Fit all six menu links on one line on phones */
 @media (max-width: 480px) { .nav { gap: 4px 10px; } .nav a { font-size: clamp(12px, calc((100vw - 100px) / 20), 0.95rem); } }
+.gallery.three.even img, .gallery.three.even video { background: var(--paper); }

@@ -7,7 +7,7 @@
 <title>3U Earth-Observation CubeSat | Ariel Tabak</title>
 <meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=16">
+<link rel="stylesheet" href="../assets/style.css?v=17">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -59,9 +59,17 @@
      A wide view also loosens the pointing accuracy the rules require (one-quarter of the field of view), which suited an attitude system that used only magnetorquers.</p>
   <p>Instead of downlinking a full frame (about 1.4&nbsp;MB), the onboard software cuts a 100&nbsp;&times;&nbsp;100&nbsp;km slice around the requested location, under 250&nbsp;KB, to fit the downlink budget.
      The cameras weigh about 3&nbsp;g each, or about 32&nbsp;g with mounts and harness, and draw 1.25&nbsp;W.</p>
+  <div class="gallery three even">
+    <figure><img src="../images/projects/cubesat-3u-payload.jpg" alt="Nadir face of the CubeSat showing three camera boards, the outer two angled outward" loading="lazy"><figcaption>The nadir (&minus;Z) face with all three cameras.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-camera-mount.jpg" alt="CAD model of the camera mount holding three camera boards, the outer two tilted outward" loading="lazy"><figcaption>Camera mount: the outer two cameras are tilted 10&deg; outward.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-simulated.jpg" alt="Simulated satellite image of the Toronto shoreline at about 100 m resolution" loading="lazy"><figcaption>Simulated camera output over Toronto. Contains modified Copernicus Sentinel data.</figcaption></figure>
+  </div>
+
+  <h2>Mechanical layout and assembly</h2>
+  <p>I designed the internal layout to fit every subsystem inside the standard 3U envelope (100&nbsp;&times;&nbsp;100&nbsp;&times;&nbsp;340.5&nbsp;mm), and planned the assembly as a sequence of sub-assemblies that build up into the full spacecraft.</p>
   <div class="gallery">
-    <figure><img src="../images/projects/cubesat-3u-payload.jpg" alt="Nadir face of the CubeSat showing three camera boards, the outer two angled outward" loading="lazy"><figcaption>The nadir (&minus;Z) face: three cameras, the outer two angled 10&deg; outward.</figcaption></figure>
-    <figure><img src="../images/projects/cubesat-3u-simulated.jpg" alt="Simulated satellite image of the Toronto shoreline at about 100 m resolution" loading="lazy"><figcaption>Simulated camera output over Toronto, built from Copernicus Sentinel imagery. Contains modified Copernicus Sentinel data.</figcaption></figure>
+    <figure class="wide"><img src="../images/projects/cubesat-3u-drawing.jpg" alt="Engineering drawing of the 3U CubeSat with overall dimensions and tolerances" loading="lazy"><figcaption>Overall drawing with the 3U envelope dimensions and tolerances.</figcaption></figure>
+    <figure class="wide"><img src="../images/projects/cubesat-3u-assembly.jpg" alt="Six-step assembly sequence from ACS and magnetorquers to the full spacecraft" loading="lazy"><figcaption>Assembly plan, built up from sub-assemblies.</figcaption></figure>
   </div>
 
   <h2>Structural analysis</h2>
@@ -72,10 +80,10 @@
     <li><strong>Normal modes:</strong> the first mode was 286&nbsp;Hz, well above the 90&nbsp;Hz requirement.</li>
     <li><strong>Mass:</strong> 2.39&nbsp;kg, or 2.63&nbsp;kg with a 10% wiring allowance, under the 4.0&nbsp;kg limit.</li>
   </ul>
-  <div class="gallery">
-    <figure><img src="../images/projects/cubesat-3u-modes.jpg" alt="First three vibration mode shapes of the structure at 286, 340 and 472 Hz" loading="lazy"><figcaption>Normal modes analysis: first three modes at 286, 340 and 472&nbsp;Hz.</figcaption></figure>
+  <div class="gallery three even">
+    <figure><img src="../images/projects/cubesat-3u-modes.jpg" alt="First three vibration mode shapes of the structure at 286, 340 and 472 Hz" loading="lazy"><figcaption>First three normal modes: 286, 340 and 472&nbsp;Hz.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-mode1.mp4" poster="../images/projects/cubesat-3u-mode1.jpg" autoplay muted loop playsinline aria-label="Animated 286 Hz mode shape of the structure"></video><figcaption>The 286&nbsp;Hz mode shape, animated.</figcaption></figure>
     <figure><img src="../images/projects/cubesat-3u-static.jpg" alt="Static FEA of the structure under 12 g loads" loading="lazy"><figcaption>Static analysis under 12&nbsp;g loads.</figcaption></figure>
-    <figure><img src="../images/projects/cubesat-3u.jpg" alt="CAD render of the 3U CubeSat, assembled and with panels removed" loading="lazy"><figcaption>The 3U CubeSat, assembled and with its panels removed.</figcaption></figure>
   </div>
 
   <h2>My role</h2>
