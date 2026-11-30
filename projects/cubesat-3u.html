@@ -26,13 +26,13 @@
   <a class="back" href="../projects.html#earlier">&larr; All projects</a>
   <span class="kicker page-kicker">Earlier project</span>
   <h1>3U Earth-Observation CubeSat</h1>
-  <p class="summary">Four years with York University's Lassonde Satellite Club (LASSAT), first leading the mechanical team and then the whole club. The main design problem was an Earth-imaging payload that met the competition's image, pointing and downlink requirements inside a 3U CubeSat. The design was presented at the competition's Critical Design Review.</p>
+  <p class="summary">Four years with York University's Lassonde Satellite Club (LASSAT), first leading the mechanical team and then the whole club. The main design problem was an Earth-imaging payload that met the competition's image, pointing and downlink requirements inside a 3U CubeSat, backed by my structural and thermal analysis. The design was presented at the competition's Critical Design Review.</p>
   <div class="meta">
     <span><strong>When:</strong> 2018&ndash;2022</span>
     <span><strong>Role:</strong> Mechanical team lead (2018&ndash;2020), President (2020&ndash;2022)</span>
     <span><strong>Context:</strong> Student club, York University</span>
   </div>
-  <span class="tag">Spacecraft</span><span class="tag">Payload design</span><span class="tag">CAD</span><span class="tag">FEA</span><span class="tag">Leadership</span>
+  <span class="tag">Spacecraft</span><span class="tag">Payload design</span><span class="tag">CAD</span><span class="tag">Structural FEA</span><span class="tag">Thermal FEA</span><span class="tag">Leadership</span>
 </div>
 
 <figure class="hero-fig">
@@ -86,12 +86,24 @@
     <figure><img src="../images/projects/cubesat-3u-static.jpg" alt="Static FEA of the structure under 12 g loads" loading="lazy"><figcaption>Static analysis under 12&nbsp;g loads.</figcaption></figure>
   </div>
 
+  <h2>Thermal analysis</h2>
+  <p>I also ran the spacecraft&rsquo;s thermal analysis in two worst cases at 400&nbsp;km, using each component&rsquo;s heat load and duty cycle:</p>
+  <ul>
+    <li><strong>Hot case</strong> (maximum beta angle of 75&deg;, all components running, 2.61&nbsp;W average): every component stayed well below its operating limit. The warmest was the on-board computer at 36&nbsp;&deg;C against a 70&nbsp;&deg;C limit.</li>
+    <li><strong>Cold case</strong> (beta angle of 0&deg;, minimum power, 1.74&nbsp;W average): the boards stayed between &minus;19 and &minus;28&nbsp;&deg;C, within their &minus;40&nbsp;&deg;C limits.
+        The cameras reached &minus;30&nbsp;&deg;C, below their &minus;20&nbsp;&deg;C operating limit. They are switched off in this case, and their survival limit was still to be confirmed at the design review.</li>
+  </ul>
+  <div class="gallery">
+    <figure><img src="../images/projects/cubesat-3u-thermal-hot.jpg" alt="Hot case thermal result with temperatures from 9.5 to 36 degrees C" loading="lazy"><figcaption>Hot case: 9.5 to 36&nbsp;&deg;C.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-thermal-cold.jpg" alt="Cold case thermal result with temperatures from minus 34.7 to minus 13 degrees C" loading="lazy"><figcaption>Cold case: &minus;34.7 to &minus;13&nbsp;&deg;C.</figcaption></figure>
+  </div>
+
   <h2>My role</h2>
   <p><strong>Mechanical team lead (2018&ndash;2020):</strong></p>
   <ul>
     <li>Designed the CubeSat's internal layout and assembly plans.</li>
     <li>Laid out the three-camera Earth-observation payload.</li>
-    <li>Ran the structural finite element analysis.</li>
+    <li>Ran the structural and thermal finite element analysis.</li>
     <li>Prepared the mechanical design for the Critical Design Review.</li>
   </ul>
   <p><strong>President (2020&ndash;2022):</strong></p>
