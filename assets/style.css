@@ -300,3 +300,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .site-header .wrap { position: relative; }
   .theme-toggle { position: absolute; top: 10px; right: 22px; margin: 0; }
 }
+@media (max-width: 760px) { .nav { gap: 4px 14px; } }
+/* Fit all six menu links on one line on phones */
+@media (max-width: 480px) { .nav { gap: 4px 10px; } .nav a { font-size: clamp(12px, calc((100vw - 100px) / 20), 0.95rem); } }
