@@ -319,3 +319,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .project-head .summary { font-size: 1.08rem; }
   .prose li { margin-bottom: 8px; }
 }
+/* Side-by-side pair that keeps each image's own shape (e.g. screenshots) */
+.hero-pair.natural { align-items: start; }
+.hero-pair.natural img { aspect-ratio: auto; object-fit: contain; background: var(--paper); }

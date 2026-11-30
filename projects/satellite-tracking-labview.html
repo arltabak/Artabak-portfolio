@@ -7,7 +7,7 @@
 <title>Ground-Station Satellite Tracking Software | Ariel Tabak</title>
 <meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=18">
+<link rel="stylesheet" href="../assets/style.css?v=19">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -35,10 +35,10 @@
   <span class="tag">LabVIEW</span><span class="tag">Orbital mechanics</span><span class="tag">RF communications</span>
 </div>
 
-<figure class="hero-fig">
-  <img class="hero-img" src="../images/projects/satellite-tracking-labview-spectrum.jpg" alt="Tracking display from the Lassonde ground station showing antenna azimuth and elevation and a received signal peak">
-  <figcaption>Tracking a real satellite pass from the Lassonde ground station (May 2020): antenna azimuth and elevation, and the received signal.</figcaption>
-</figure>
+<div class="hero-pair natural">
+  <figure><img src="../images/projects/satellite-tracking-labview.jpg" alt="LabVIEW front panel showing satellite data table and polar plot of visible satellites"><figcaption>The main interface: satellite details, visible-satellite list, and a polar plot of where each satellite is in the sky.</figcaption></figure>
+  <figure><img src="../images/projects/satellite-tracking-labview-spectrum.jpg" alt="Tracking display from the Lassonde ground station showing antenna azimuth and elevation and a received signal peak"><figcaption>Tracking a real satellite pass from the Lassonde ground station (May 2020): antenna azimuth and elevation, and the received signal.</figcaption></figure>
+</div>
 
 
 <article class="prose">
@@ -61,7 +61,7 @@
   </ul>
 
   <h2>Outcome</h2>
-  <p>We tracked one satellite pass with the software from York&rsquo;s Lassonde ground station and received its signal (shown at the top of this page).
+  <p>We tracked one satellite pass with the software from York&rsquo;s Lassonde ground station and received its signal (shown at the top right of this page).
      We were supposed to track satellites at the Algonquin Radio Observatory (ARO), which was cancelled due to the COVID-19 shutdowns.</p>
 
   <h2>My role</h2>
@@ -74,7 +74,6 @@
 
   <h2>Screenshots</h2>
   <div class="gallery">
-    <figure><img src="../images/projects/satellite-tracking-labview.jpg" alt="LabVIEW front panel showing satellite data table and polar plot of visible satellites" loading="lazy"><figcaption>The main interface: satellite details, visible-satellite list, and a polar plot of where each satellite is in the sky.</figcaption></figure>
     <figure><img src="../images/projects/satellite-tracking-labview-architecture.jpg" alt="Software architecture diagram from inputs to pointing file output" loading="lazy"><figcaption>Software architecture.</figcaption></figure>
     <figure><img src="../images/projects/satellite-tracking-labview-flow.jpg" alt="Program flow between LabVIEW sub-VIs" loading="lazy"><figcaption>Program flow between the LabVIEW modules.</figcaption></figure>
   </div>
