@@ -187,6 +187,7 @@ section { padding: 36px 0; }
 .gallery.three { grid-template-columns: repeat(3, 1fr); }
 .gallery.three { gap: 10px; }
 .gallery.three.even img, .gallery.three.even video { aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery.three.even.tall img, .gallery.three.even.tall video { aspect-ratio: 3 / 4; }
 @media (max-width: 560px) { .gallery.three figcaption { font-size: 0.75rem; } }
 
 /* Side-by-side hero (e.g. early vs final iteration) */
