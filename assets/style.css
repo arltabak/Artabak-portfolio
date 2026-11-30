@@ -304,3 +304,18 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 /* Fit all six menu links on one line on phones */
 @media (max-width: 480px) { .nav { gap: 4px 10px; } .nav a { font-size: clamp(12px, calc((100vw - 100px) / 20), 0.95rem); } }
 .gallery.three.even img, .gallery.three.even video { background: var(--paper); }
+
+/* ---------- Phones in portrait: one column, bigger type ---------- */
+@media (max-width: 600px) and (orientation: portrait) {
+  html { font-size: 17px; }
+  .wrap { padding: 0 16px; }
+  .hero-pair, .gallery, .gallery.three { grid-template-columns: 1fr; gap: 18px; }
+  .gallery.three.even img, .gallery.three.even video { aspect-ratio: auto; object-fit: contain; }
+  .hero-pair img, .hero-pair video { aspect-ratio: auto; max-height: 75vh; object-fit: contain; }
+  figcaption, .hero-fig figcaption, .hero-pair figcaption, .prose figcaption, .gallery figcaption { font-size: 0.92rem; }
+  .meta { font-size: 0.95rem; }
+  .tag { font-size: 0.82rem; }
+  .card p, .mini-desc { font-size: 0.97rem; }
+  .project-head .summary { font-size: 1.08rem; }
+  .prose li { margin-bottom: 8px; }
+}
