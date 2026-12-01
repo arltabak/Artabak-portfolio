@@ -7,7 +7,7 @@
 <title>3D Printed Millimeter-scale Robot | Ariel Tabak</title>
 <meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=23">
+<link rel="stylesheet" href="../assets/style.css?v=24">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -43,20 +43,21 @@
 <article class="prose">
   <h2>Results</h2>
   <ul>
-    <li>A 37.88 &times; 20.54&nbsp;mm robot whose irregular workspace spans 14.36 &times; 8.66&nbsp;mm (bounding dimensions) and covers 65.6&nbsp;mm&sup2;. That is about 1/8.5 of the area the robot itself occupies (557.6&nbsp;mm&sup2; of printed part, not its bounding rectangle).</li>
-    <li>Holds a 12.06 &times; 6.80&nbsp;mm workspace at 10&nbsp;Hz, and follows trajectories spanning the full workspace at 10&nbsp;Hz, better than simulation predicted.</li>
-    <li>Measured voltage-to-displacement behavior closely matched simulation, with small deviations from hysteresis in the actuators and flexible material.</li>
-    <li>No change in performance after a 10,000-cycle fatigue test.</li>
+    <li>A 14.36 &times; 8.66&nbsp;mm workspace (65.6&nbsp;mm&sup2;) from a robot measuring 37.88 &times; 20.54&nbsp;mm (CAD dimensions).</li>
+    <li>Compact: the workspace is about 1/8.5 of the area of the printed part itself (557.6&nbsp;mm&sup2;).</li>
+    <li>At 10&nbsp;Hz (ten full cycles of a path per second), the workspace shrinks to 12.06 &times; 6.80&nbsp;mm, and the robot follows trajectories spanning that range, better than simulation predicted.</li>
+    <li>Simulation captured the overall voltage-to-displacement trends but overestimated the workspace; generating trajectory inputs from measured workspace data produced a clear circular path.</li>
+    <li>After 10,000 forward-and-back cycles at 10&nbsp;Hz, the horizontal workspace changed by 0.8% (11.92 &rarr; 12.01&nbsp;mm), within measurement error.</li>
   </ul>
 
   <h2>Predicted vs. measured</h2>
   <p>The first circle test used input voltages taken from the finite element model. The robot traced an ellipse instead: the model predicted a larger workspace than the real robot has, especially along the y-axis.
      I rebuilt the inputs from the workspace grid measured on the robot itself, targeting a circle of 3.5&nbsp;mm radius. That version traced a clear circle and stayed stable at 10&nbsp;Hz, with only a slightly smaller path.</p>
-  <p><strong>Test conditions:</strong> both bimorphs driven between 0 and 148&nbsp;V through a high-voltage amplifier from Simulink and a Speedgoat real-time machine; end-effector motion tracked with a Chronos 2.1 high-speed camera and ProAnalyst; each trajectory run at 0.5, 2, 5 and 10&nbsp;Hz.
-     The remaining differences come mainly from hysteresis in the actuators and the flexible material.</p>
+  <p><strong>Test conditions:</strong> both bimorphs driven between 0 and 148&nbsp;V through a high-voltage amplifier from Simulink and a Speedgoat real-time machine; end-effector motion tracked with a Chronos 2.1 high-speed camera and ProAnalyst; each trajectory run at 0.5, 2, 5 and 10&nbsp;Hz. All trajectories were run open-loop, with no position feedback.
+     The remaining differences are attributed mainly to hysteresis in the actuators and the flexible material.</p>
   <div class="gallery">
-    <figure><img src="../images/projects/millimeter-scale-robot-circle-predicted.jpg" alt="Circle trajectory results using simulation-derived inputs, showing elliptical paths at 0.5 to 10 Hz over the workspace grid" loading="lazy"><figcaption>Inputs from the simulation: an ellipse, flattened in y.</figcaption></figure>
-    <figure><img src="../images/projects/millimeter-scale-robot-circle-measured.jpg" alt="Circle trajectory results using inputs from the measured workspace grid, showing near-circular paths at 0.5 to 10 Hz" loading="lazy"><figcaption>Inputs from the measured workspace grid: a 3.5&nbsp;mm-radius circle, stable at 10&nbsp;Hz.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-circle-predicted.jpg" alt="Circle trajectory results using simulation-derived inputs, showing elliptical paths at 0.5 to 10 Hz over the workspace grid" loading="lazy"><figcaption>Inputs from the simulation: an ellipse, flattened in y. The straight line is the end effector moving from rest to the start of the path.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-circle-measured.jpg" alt="Circle trajectory results using inputs from the measured workspace grid, showing near-circular paths at 0.5 to 10 Hz" loading="lazy"><figcaption>Inputs from the measured workspace grid: a 3.5&nbsp;mm-radius circle, stable at 10&nbsp;Hz. The straight line is the end effector moving from rest to the start of the path.</figcaption></figure>
   </div>
 
   <h2>Motivation</h2>
@@ -70,7 +71,6 @@
   <ul class="skill-list">
     <li>Finite element analysis (ABAQUS): static, modal and dynamic</li>
     <li>Kinematic modeling and parametric design</li>
-    <li>Compliant mechanisms and monolithic design</li>
     <li>3D printing and rapid prototyping (PolyJet)</li>
     <li>Real-time control and test (Simulink, Speedgoat)</li>
     <li>High-speed video motion tracking</li>
@@ -109,7 +109,7 @@
 
   <h2>What I learned</h2>
   <p>Small misalignments when bonding the actuators to the transmissions reduced the robot&rsquo;s workspace.
-     The next steps I identified were adding sensors for feedback control at higher frequencies, compensating for hysteresis, and using multi-material or soluble-support printing to speed up each design cycle.</p>
+     The next steps I identified were adding sensors for feedback control at higher frequencies, compensating for hysteresis, tuning the stiffness of the flexible sections with photopolymer blends, and using soluble support material to cut cleaning time in each design cycle.</p>
 
   <div class="pubs">
     <h2>Publications</h2>

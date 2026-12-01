@@ -7,7 +7,7 @@
 <title>Flexible Linear-to-Rotary Transmission | Ariel Tabak</title>
 <meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=23">
+<link rel="stylesheet" href="../assets/style.css?v=24">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -43,14 +43,24 @@
 <article class="prose">
   <h2>Results</h2>
   <ul>
-    <li>Converted a &plusmn;0.5625&nbsp;mm linear input into up to about 29&deg; of rotation in each direction. (On the robot, each transmission is driven through &plusmn;0.45&nbsp;mm.)</li>
-    <li>Validated the simulations against experiment: the final multi-material design came within 6&ndash;9% of its predicted peak rotation, against 23&ndash;29% for the all-flexible version.</li>
+    <li>Converted the robot&rsquo;s &plusmn;0.45&nbsp;mm actuator stroke into about 29&deg; of rotation in each direction (multi-material design, 392&nbsp;&micro;m flexures).</li>
+    <li>Validated the simulations against experiment: the multi-material 392&nbsp;&micro;m version came within 6&ndash;9% of its predicted peak rotation, against 23&ndash;29% for the all-flexible versions.</li>
     <li>Chose 308&nbsp;&micro;m flexures for the robot from the first round of testing, for the most linear response (see <a href="#thickness">why</a>).</li>
   </ul>
 
+  <h2>Design stages</h2>
+  <div class="table-wrap"><table class="stages">
+    <thead><tr><th>Stage</th><th>Material</th><th>Flexures</th><th>Test input</th><th>Main finding</th></tr></thead>
+    <tbody>
+      <tr><td>1. Early geometry</td><td>Simulation only</td><td>&ndash;</td><td>&ndash;</td><td>Peaked at ~17&deg;; reworked geometry predicted ~&plusmn;45&deg;</td></tr>
+      <tr><td>2. All-flexible prototypes</td><td>Agilus30</td><td>196, 308, 392&nbsp;&micro;m</td><td>&plusmn;0.5625&nbsp;mm, micrometer stage</td><td>308&nbsp;&micro;m most linear; chosen for the robot</td></tr>
+      <tr><td>3. Multi-material redesign</td><td>Agilus30 flexures, VeroWhite base</td><td>308, 392&nbsp;&micro;m</td><td>&plusmn;0.45&nbsp;mm, motorized stage</td><td>392&nbsp;&micro;m within 6&ndash;9% of simulation</td></tr>
+    </tbody>
+  </table></div>
+
   <h2>Motivation</h2>
   <p>Piezoelectric actuators are fast and precise, but they only move fractions of a millimeter. To power a small robot, that motion has to become large rotation, and gears or pinned linkages are hard to build at this size.
-     This project designed a compliant transmission that does the conversion through flexing material alone, so it can be 3D printed in one piece, making millimeter-scale robots cheaper and simpler to build. It became the core mechanism of my <a href="millimeter-scale-robot.html">millimeter-scale robot</a>.</p>
+     This project designed a compliant transmission that does the conversion through flexing material alone, so it can be 3D printed in one piece, aiming to make millimeter-scale robots cheaper and simpler to build. It became the core mechanism of my <a href="millimeter-scale-robot.html">millimeter-scale robot</a>.</p>
 
   <h2>My role</h2>
   <p>First as an undergraduate research assistant and then as an M.Sc. researcher in York University's Responsive Materials &amp; Robotics Laboratory, I designed, modeled, fabricated and tested the transmission. The work led to my Master's thesis, and I presented it as first author at the 2022 IEEE/ASME AIM conference.</p>
@@ -69,21 +79,18 @@
   <h2>Approach</h2>
   <ul>
     <li><strong>Early design:</strong> an early geometry peaked at about 17&deg; in simulation, limited by the thinnest printable flexure; reworking the geometry raised the predicted range to about &plusmn;45&deg;. The long flexures and large deformations ruled out rigid-body and pseudo-rigid-body models.</li>
-    <li><strong>Fast parameter sweeps:</strong> wrote a simplified 2D beam-element finite element model in MATLAB to sweep design parameters quickly, then confirmed the trends with 3D ABAQUS models.</li>
+    <li><strong>Fast parameter sweeps:</strong> wrote a simplified 2D beam-element finite element model in MATLAB to identify the critical parameters quickly, then confirmed the trends with 3D ABAQUS models.</li>
     <li><strong>Automated ABAQUS sweeps:</strong> a MATLAB loop launched ABAQUS, where a Python script built, meshed and solved each design variant and logged its rotation; MATLAB then plotted the results as heatmaps.</li>
-    <li><strong>Full 3D model:</strong> modelled in ABAQUS with geometric nonlinearity and quadratic hybrid hexahedral elements with reduced integration, to handle the large deflections and the nearly incompressible flexible material.</li>
+    <li><strong>Full 3D model:</strong> modelled in ABAQUS with geometric nonlinearity and quadratic hybrid hexahedral elements with reduced integration, to handle the large deflections and the nearly incompressible flexible material; used to set the final dimensions.</li>
     <li><strong>Key finding:</strong> flexure thickness was the most critical parameter, followed by flexure length and the angle between flexures.</li>
     <li><strong>Prototypes:</strong> printed 196, 308 and 392&nbsp;&micro;m versions, multiples of the printer&rsquo;s 28&nbsp;&micro;m layer height, side by side in a single PolyJet build in flexible Agilus30.</li>
-    <li><strong>Testing:</strong> drove each prototype from a micrometer stage across a &plusmn;0.5625&nbsp;mm test range and measured rotation optically from overhead images in MATLAB, with under 1% measurement error.</li>
+    <li><strong>Testing:</strong> drove each prototype from a micrometer stage across a &plusmn;0.5625&nbsp;mm test range and measured rotation optically from overhead images in MATLAB, with angle-measurement repeatability under 1%.</li>
     <li><strong>Revision:</strong> redesigned as a multi-material part, with rigid VeroWhite encasing the flexible flexures to reduce the risk of material separation during cleaning, then retested on a motorized stage.</li>
   </ul>
 
   <h2 id="thickness">Choosing the flexure thickness</h2>
-  <p>I printed and tested three flexure thicknesses side by side. The 196&nbsp;&micro;m flexures were very hard to clean without damaging them.
-     The 392&nbsp;&micro;m version diverged strongly from its predicted rotation at positive displacements.
-     The 308&nbsp;&micro;m version reached a smaller peak rotation, but gave the most linear response of the three, so I used it for the robot.</p>
-  <p>The later multi-material redesign changed the picture: there, the 392&nbsp;&micro;m version matched simulation most closely (within 6&ndash;9%).
-     Reducing the flexure offset would likely widen the gap between the two thicknesses, so the choice should be revisited in a future design.</p>
+  <p>I selected the 308&nbsp;&micro;m flexures for the robot based on their more linear response in the first round of tests. The 196&nbsp;&micro;m flexures were very hard to clean without damage, and the 392&nbsp;&micro;m version diverged strongly from its predicted rotation at positive displacements.</p>
+  <p>In the later multi-material design, the 392&nbsp;&micro;m version agreed more closely with simulation, prompting a reassessment of the choice. The version that best matches the model isn&rsquo;t necessarily the best fit for the robot, and reducing the flexure offset would likely widen the gap in peak rotation between the two thicknesses.</p>
 
   <h2>Design process</h2>
   <div class="gallery">
@@ -97,12 +104,12 @@
 
   <h2>Testing</h2>
   <div class="gallery">
-    <figure><img src="../images/projects/linear-to-rotary-transmission-rig.jpg" alt="Test rig with transmission, flexure driver, optical table mount and linear motorized stage" loading="lazy"><figcaption>Test setup for the final design, driven by a linear motorized stage.</figcaption></figure>
-    <figure><img src="../images/projects/linear-to-rotary-transmission-results.jpg" alt="Plot of rotation versus displacement comparing simulation and experiment" loading="lazy"><figcaption>Simulated vs. experimental performance of the final design.</figcaption></figure>
+    <figure><img src="../images/projects/linear-to-rotary-transmission-rig.jpg" alt="Test rig with transmission, flexure driver, optical table mount and linear motorized stage" loading="lazy"><figcaption>Test setup for the multi-material design, driven by a linear motorized stage.</figcaption></figure>
+    <figure><img src="../images/projects/linear-to-rotary-transmission-results.jpg" alt="Plot of rotation versus displacement comparing simulation and experiment" loading="lazy"><figcaption>Simulated vs. experimental rotation: multi-material design, 392&nbsp;&micro;m flexures, driven through &plusmn;0.45&nbsp;mm.</figcaption></figure>
   </div>
 
   <h2>What I learned</h2>
-  <p>3D printing made big design changes, like switching to a multi-material part, possible with no added manufacturing time.
+  <p>3D printing made big design changes, like switching to a multi-material part, possible with no new tooling or extra manufacturing steps.
      The simplified model was ideal for exploring the design quickly, but it drifted from the full model as the flexures got thicker (shear, geometric nonlinearity and material incompressibility),
      so I used it to explore and the full finite element model to confirm.
      The largest source of error was setting the zero position of such a small, fully flexible part, since its mechanical ground also moved slightly when driven.</p>
