@@ -18,3 +18,9 @@ Plain HTML + CSS, no build step.
 - `Ariel_Tabak_Resume.pdf` — public résumé (no phone number)
 
 After changing CSS/JS, bump the `?v=` number in the HTML links so browsers fetch the new copy.
+
+## Search and tags
+
+- The search button in the header (or the `/` key) searches the cards on `projects.html` and the rows on `notes.html`: titles, summaries and tags. Anything listed on those two pages is searchable automatically.
+- Every tag is clickable and opens `projects.html?tag=<tag>`, which shows only matching projects. "FEA" also matches "FEA (ABAQUS)", "Structural FEA" and so on.
+- Each card on `projects.html` has a `data-tags="A|B|C"` attribute with the project's full tag list. When you change a project page's tags, update its card's `data-tags` to match.
