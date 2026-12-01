@@ -26,11 +26,11 @@
   <a class="back" href="../projects.html#earlier">&larr; All projects</a>
   <span class="kicker page-kicker">Earlier project</span>
   <h1>3U Earth-Observation CubeSat</h1>
-  <p class="summary">Four years with York University's Lassonde Satellite Club (LASSAT), first leading the mechanical team and then the whole club. The main design problem was an Earth-imaging payload that met the competition's image, pointing and downlink requirements inside a 3U CubeSat, backed by my structural and thermal analysis. The design was presented at the competition's Critical Design Review.</p>
+  <p class="summary">I was the Mechanical Team Lead for LASSAT (Lassonde Satellite) at York University for the Canadian Satellite Design Competition #5 and #6. During #6 I was the club president. The main design problem was an Earth-imaging payload that met the competition&rsquo;s imaging, pointing and downlink requirements using a 3U CubeSat. I was responsible for 3D modelling, assembly, and structural + thermal analysis. The design was presented at the competition&rsquo;s Critical Design Review.</p>
   <div class="meta">
     <span><strong>When:</strong> 2018&ndash;2022</span>
     <span><strong>Role:</strong> Mechanical team lead (2018&ndash;2020), President (2020&ndash;2022)</span>
-    <span><strong>Context:</strong> Student club, York University</span>
+    <span><strong>Context:</strong> Student club at York University</span>
   </div>
   <span class="tag">Spacecraft</span><span class="tag">Payload design</span><span class="tag">CAD</span><span class="tag">Structural FEA</span><span class="tag">Thermal FEA</span><span class="tag">Leadership</span>
 </div>
@@ -45,24 +45,23 @@
   <p>LASSAT competed in the 5th and 6th Canadian Satellite Design Challenges (CSDC). Both asked for a &ldquo;Selfie-Sat&rdquo;: a CubeSat that, when an amateur radio operator requests it, photographs their location from orbit and downlinks the image to them during the same pass.</p>
 
   <h2>The constraints</h2>
-  <p>The competition rules set hard limits on the payload and the spacecraft around it:</p>
+  <p>Some of the relevant constraints for the design shown here are:</p>
   <ul>
-    <li><strong>Image size:</strong> each image must cover at least 40&nbsp;&times;&nbsp;40&nbsp;km and at most 100&nbsp;&times;&nbsp;100&nbsp;km of ground, at nadir from 400&nbsp;km altitude.</li>
-    <li><strong>Pointing:</strong> the camera must be able to point up to 25&deg; off-nadir in roll, with attitude held to within one-quarter of the camera&rsquo;s field of view.</li>
-    <li><strong>Downlink:</strong> the whole image must reach the radio operator within 90&nbsp;seconds.</li>
-    <li><strong>Spacecraft:</strong> a 3U CubeSat of at most 4.0&nbsp;kg, with a fundamental frequency of at least 90&nbsp;Hz, designed to withstand 12&nbsp;g launch loads.</li>
+    <li><strong>Image size:</strong> Each image must cover at least 40&nbsp;&times;&nbsp;40&nbsp;km and at most 100&nbsp;&times;&nbsp;100&nbsp;km of ground, at nadir from 400&nbsp;km altitude.</li>
+    <li><strong>Pointing:</strong> The camera must be able to point up to 25&deg; off-nadir in roll, with attitude held to within one-quarter of the camera&rsquo;s field of view.</li>
+    <li><strong>Downlink:</strong> The whole image must reach the radio operator within 90&nbsp;seconds.</li>
+    <li><strong>Spacecraft:</strong> A 3U CubeSat of at most 4.0&nbsp;kg, with a fundamental frequency of at least 90&nbsp;Hz, designed to withstand 12&nbsp;g launch loads.</li>
   </ul>
 
   <h2>Payload design</h2>
-  <p>We used an array of three Raspberry Pi Camera V2 modules (Sony IMX219, 3280&nbsp;&times;&nbsp;2464 pixels, 3.04&nbsp;mm fixed lens) on the nadir face, with the outer two cameras angled 10&deg; outward.
+  <p>We used an array of three Raspberry Pi Camera V2 modules (Sony IMX219) on the nadir face, with the outer two cameras angled 10&deg; outward.
      That widened the combined field of view to about 82&deg;&nbsp;&times;&nbsp;49&deg;, at a simulated ground resolution of about 100&nbsp;m from 400&nbsp;km.
      A wide view also loosens the pointing accuracy the rules require (one-quarter of the field of view), which suited an attitude system that used only magnetorquers.</p>
-  <p>Instead of downlinking a full frame (about 1.4&nbsp;MB), the onboard software cuts a 100&nbsp;&times;&nbsp;100&nbsp;km slice around the requested location, under 250&nbsp;KB, to fit the downlink budget.
-     The cameras weigh about 3&nbsp;g each, or about 32&nbsp;g with mounts and harness, and draw 1.25&nbsp;W.</p>
+  <p>Instead of downlinking a full frame (about 1.4&nbsp;MB), the onboard software cuts a 100&nbsp;&times;&nbsp;100&nbsp;km slice around the requested location, under 250&nbsp;KB, to fit the downlink budget.</p>
   <div class="gallery three even">
     <figure><img src="../images/projects/cubesat-3u-payload.jpg" alt="Nadir face of the CubeSat showing three camera boards, the outer two angled outward" loading="lazy"><figcaption>The nadir (&minus;Z) face with all three cameras.</figcaption></figure>
     <figure><img src="../images/projects/cubesat-3u-camera-mount.jpg" alt="CAD model of the camera mount holding three camera boards, the outer two tilted outward" loading="lazy"><figcaption>Camera mount: the outer two cameras are tilted 10&deg; outward.</figcaption></figure>
-    <figure><img src="../images/projects/cubesat-3u-simulated.jpg" alt="Simulated satellite image of the Toronto shoreline at about 100 m resolution" loading="lazy"><figcaption>Simulated camera output over Toronto. Contains modified Copernicus Sentinel data.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-simulated.jpg" alt="Simulated satellite image of the Toronto shoreline at about 100 m resolution" loading="lazy"><figcaption>Simulated camera output over Toronto.</figcaption></figure>
   </div>
 
   <h2>Mechanical layout and assembly</h2>
