@@ -324,3 +324,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 /* Side-by-side pair that keeps each image's own shape (e.g. screenshots) */
 .hero-pair.natural { align-items: start; }
 .hero-pair.natural img { aspect-ratio: auto; object-fit: contain; background: var(--paper); }
+
+/* Note box on earlier student project pages */
+.note-box { display: block; max-width: 46rem; margin: 4px 0 14px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 0.92rem; color: var(--ink, inherit); line-height: 1.5; }
