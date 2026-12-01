@@ -7,7 +7,7 @@
 <title>3U Earth-Observation CubeSat | Ariel Tabak</title>
 <meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=20">
+<link rel="stylesheet" href="../assets/style.css?v=21">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -79,10 +79,20 @@
     <li><strong>Normal modes:</strong> the first mode was 286&nbsp;Hz, well above the 90&nbsp;Hz requirement.</li>
     <li><strong>Mass:</strong> 2.39&nbsp;kg, or 2.63&nbsp;kg with a 10% wiring allowance, under the 4.0&nbsp;kg limit.</li>
   </ul>
-  <div class="gallery three even">
-    <figure><img src="../images/projects/cubesat-3u-modes.jpg" alt="First three vibration mode shapes of the structure at 286, 340 and 472 Hz" loading="lazy"><figcaption>First three normal modes: 286, 340 and 472&nbsp;Hz.</figcaption></figure>
-    <figure><video src="../images/projects/cubesat-3u-mode1.mp4" poster="../images/projects/cubesat-3u-mode1.jpg" autoplay muted loop playsinline aria-label="Animated 286 Hz mode shape of the structure"></video><figcaption>The 286&nbsp;Hz mode shape, animated.</figcaption></figure>
-    <figure><img src="../images/projects/cubesat-3u-static.jpg" alt="Static FEA of the structure under 12 g loads" loading="lazy"><figcaption>Static analysis under 12&nbsp;g loads.</figcaption></figure>
+  <h3>Static analysis under 12&nbsp;g</h3>
+  <div class="gallery three">
+    <figure><video src="../images/projects/cubesat-3u-static-px.mp4" poster="../images/projects/cubesat-3u-static-px.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the +X direction"></video><figcaption>12&nbsp;g in +X.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-py.mp4" poster="../images/projects/cubesat-3u-static-py.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the +Y direction"></video><figcaption>12&nbsp;g in +Y.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-pz.mp4" poster="../images/projects/cubesat-3u-static-pz.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the +Z direction"></video><figcaption>12&nbsp;g in +Z.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-nx.mp4" poster="../images/projects/cubesat-3u-static-nx.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the minus X direction"></video><figcaption>12&nbsp;g in &minus;X.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-ny.mp4" poster="../images/projects/cubesat-3u-static-ny.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the minus Y direction"></video><figcaption>12&nbsp;g in &minus;Y.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-nz.mp4" poster="../images/projects/cubesat-3u-static-nz.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the minus Z direction"></video><figcaption>12&nbsp;g in &minus;Z.</figcaption></figure>
+  </div>
+  <h3>Normal modes</h3>
+  <div class="gallery three">
+    <figure><video src="../images/projects/cubesat-3u-mode1.mp4" poster="../images/projects/cubesat-3u-mode1.jpg" autoplay muted loop playsinline aria-label="Animated mode 1 shape of the structure at 286 Hz"></video><figcaption>Mode 1: 286&nbsp;Hz.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-mode2.mp4" poster="../images/projects/cubesat-3u-mode2.jpg" autoplay muted loop playsinline aria-label="Animated mode 2 shape of the structure at 340 Hz"></video><figcaption>Mode 2: 340&nbsp;Hz.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-mode3.mp4" poster="../images/projects/cubesat-3u-mode3.jpg" autoplay muted loop playsinline aria-label="Animated mode 3 shape of the structure at 472 Hz"></video><figcaption>Mode 3: 472&nbsp;Hz.</figcaption></figure>
   </div>
 
   <h2>Thermal analysis</h2>
