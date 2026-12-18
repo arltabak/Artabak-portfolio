@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajectory Generation Tools | Ariel Tabak</title>
+<meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=27">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Ariel Tabak</a>
+  <nav class="nav">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../index.html#about">About</a>
+    <a href="../Ariel_Tabak_Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<div class="project-head">
+  <a class="back" href="../projects.html#research">&larr; All projects</a>
+  <h1>Trajectory Generation Tools</h1>
+  <p class="summary">Two MATLAB tools I built to drive and test my <a href="millimeter-scale-robot.html">millimeter-scale robot</a>: one generates actuator voltage signals, the other turns desired end-effector paths into time-series inputs for MATLAB, Simulink and ABAQUS.</p>
+  <div class="meta">
+    <span><strong>When:</strong> M.Sc. research</span>
+  </div>
+  <span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">ABAQUS</span><span class="tag">Software</span>
+</div>
+
+<figure class="hero-fig">
+  <img class="hero-img" src="../images/projects/trajectory-generation-tools.jpg" alt="Trajectory Generation Tool showing a circular trajectory in displacement and voltage space">
+  <figcaption>A circular trajectory defined in the Trajectory Generation Tool, shown in both end-effector displacement and actuator voltage.</figcaption>
+</figure>
+
+
+<article class="prose">
+  <h2>Results</h2>
+  <p>I used the tools to map the robot's workspace and to build the test trajectories (workspace trace, circle and the letter Y) in my thesis.</p>
+
+  <h2>Motivation</h2>
+  <p>Testing the <a href="millimeter-scale-robot.html">piezoelectric parallel robot</a> meant running many trajectories, and each one needed the exact voltages for both actuators at every point.
+     At first I built each trajectory by hand: I defined each segment, then looked up the required points on the input voltage grid for every displacement.
+     Changing a path was tedious, each trajectory was tied to one set of input voltages, and a new robot iteration meant repeating the whole process.
+     So I wrote two MATLAB tools to define the paths, check the inputs, and export signals for simulation and testing.</p>
+
+  <h2>My role</h2>
+  <p>I designed and built both tools in MATLAB and wrote their user manuals.</p>
+  <p class="skills-label"><strong>Skills</strong></p>
+  <ul class="skill-list">
+    <li>MATLAB app development</li>
+    <li>Trajectory planning (line and arc segments, time- or velocity-based)</li>
+    <li>Data export for Simulink and ABAQUS</li>
+    <li>Input validation and user documentation</li>
+  </ul>
+
+  <h2>The tools</h2>
+  <ul>
+    <li><strong>Voltage Signal Generation Tool:</strong> defines trajectories directly in terms of the voltages sent to each bimorph. I used it to find the robot's basic movements, map its workspace, and relate input voltages to output displacements.</li>
+    <li><strong>Trajectory Generation Tool:</strong> defines trajectories by the desired end-effector position, built from line and arc segments with time- or velocity-based timing. Progress can be saved, and the result is exported as time-series data for MATLAB, Simulink and ABAQUS.</li>
+  </ul>
+
+  <h2>Features</h2>
+  <ul>
+    <li>Input sanitization</li>
+    <li>Segment highlighting</li>
+    <li>Linear and circular movements, with retrace and repeat options</li>
+    <li>Import and export of trajectory definition files</li>
+    <li>User manuals for each tool</li>
+  </ul>
+
+
+  <h2>Screenshots</h2>
+  <div class="gallery">
+    <figure><img src="../images/projects/trajectory-generation-tools-highlight.jpg" alt="Trajectory tool with one segment highlighted in blue" loading="lazy"><figcaption>Sample trajectory, with the selected segment highlighted.</figcaption></figure>
+    <figure><img src="../images/projects/trajectory-generation-tools-voltage.jpg" alt="Voltage Signal Generation Tool with an automatically generated workspace trajectory" loading="lazy"><figcaption>Voltage tool: automatically generated trajectory for evaluating the workspace.</figcaption></figure>
+    <figure><img src="../images/projects/trajectory-generation-tools-table.jpg" alt="Trajectory input table with segment, position, type and timing columns" loading="lazy"><figcaption>The input table, with velocity- and time-based timing options.</figcaption></figure>
+    <figure class="wide"><img src="../images/projects/trajectory-generation-tools-workspace.jpg" alt="Workspace grid: measured end-effector positions and the actuator voltage grid that produced them" loading="lazy"><figcaption>Workspace mapped by sweeping both actuators from 0 to 148&nbsp;V: measured positions (left) and the voltage grid (right). From my thesis.</figcaption></figure>
+  </div>
+
+  <div class="next-prev">
+    <a href="linear-to-rotary-transmission.html">&larr; Flexible Linear-to-Rotary Transmission</a>
+    <a href="millimeter-scale-robot.html">3D Printed Millimeter-scale Robot &rarr;</a>
+  </div>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span>© Ariel Tabak</span>
+  <span class="links">
+    <a href="../Ariel_Tabak_Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
+    <a href="mailto:arieltabak@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ariel-tabak/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/arltabak" target="_blank" rel="noopener">GitHub</a>
+  </span>
+</div></footer>
+<script src="../assets/lightbox.js?v=4" defer></script>
+<script src="../assets/theme.js?v=1" defer></script>
+<script src="../assets/search.js?v=1" defer></script>
+</body>
+</html>

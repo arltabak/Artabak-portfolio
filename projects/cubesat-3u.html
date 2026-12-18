@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3U Earth-Observation CubeSat | Ariel Tabak</title>
+<meta name="description" content="Ariel Tabak: mechanical design and simulation for R&amp;D (FEA, mold flow analysis, CAD and prototyping), with a background in space engineering. Projects and notes.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=27">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Ariel Tabak</a>
+  <nav class="nav">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../index.html#about">About</a>
+    <a href="../Ariel_Tabak_Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<div class="project-head">
+  <a class="back" href="../projects.html#earlier">&larr; All projects</a>
+  <span class="kicker page-kicker">Earlier project</span>
+  <aside class="note-box"><strong>Note:</strong> This student project is included as a record of my earlier work at York University. The design decisions and analyses presented here reflect my approach at the time.</aside>
+  <h1>3U Earth-Observation CubeSat</h1>
+  <p class="summary">I was the Mechanical Team Lead for LASSAT (Lassonde Satellite) at York University for the Canadian Satellite Design Challenge #5 and #6. During #6 I was the club president. The main design problem was an Earth-imaging payload that met the competition&rsquo;s imaging, pointing and downlink requirements using a 3U CubeSat. I was responsible for 3D modelling, assembly, and structural + thermal analysis. The design was presented at the competition&rsquo;s Critical Design Review, but COVID-19 restrictions prevented fabrication.</p>
+  <div class="meta">
+    <span><strong>When:</strong> 2018&ndash;2022</span>
+    <span><strong>Role:</strong> Mechanical team lead (2018&ndash;2022), President (2020&ndash;2022)</span>
+    <span><strong>Context:</strong> Student club at York University</span>
+  </div>
+  <span class="tag">Spacecraft</span><span class="tag">Payload design</span><span class="tag">CAD</span><span class="tag">Structural FEA</span><span class="tag">Thermal FEA</span><span class="tag">Leadership</span>
+</div>
+
+<figure class="hero-fig">
+  <img class="hero-img" src="../images/projects/cubesat-3u-layout.jpg" alt="Exploded view of the CubeSat showing boards, cameras, magnetorquers, solar panels and antenna">
+  <figcaption>Physical layout of the CubeSat: boards, cameras, magnetorquers and solar panels.</figcaption>
+</figure>
+
+<article class="prose">
+  <h2>The brief</h2>
+  <p>LASSAT competed in the 5th and 6th Canadian Satellite Design Challenges (CSDC). Both asked for a &ldquo;Selfie-Sat&rdquo;: a CubeSat that, when an amateur radio operator requests it, photographs their location from orbit and downlinks the image to them during the same pass.</p>
+
+  <h2>The constraints</h2>
+  <p>Some of the relevant constraints for the design shown here are:</p>
+  <ul>
+    <li><strong>Image size:</strong> Each image must cover at least 40&nbsp;&times;&nbsp;40&nbsp;km and at most 100&nbsp;&times;&nbsp;100&nbsp;km of ground, at nadir (pointing straight down at Earth) from 400&nbsp;km altitude.</li>
+    <li><strong>Pointing:</strong> The camera must be able to point up to 25&deg; off-nadir in roll, with attitude held to within one-quarter of the camera&rsquo;s field of view.</li>
+    <li><strong>Downlink:</strong> The whole image must reach the radio operator within 90&nbsp;seconds.</li>
+    <li><strong>Spacecraft:</strong> A 3U CubeSat of at most 4.0&nbsp;kg, with a fundamental frequency of at least 90&nbsp;Hz, designed to withstand 12&nbsp;g launch loads.</li>
+  </ul>
+
+  <h2>Payload design</h2>
+  <p>We used an array of three Raspberry Pi Camera V2 modules (Sony IMX219) on the nadir face, with the outer two cameras angled 10&deg; outward.
+     That widened the combined field of view to about 82&deg;&nbsp;&times;&nbsp;49&deg;, at a simulated ground resolution of about 100&nbsp;m from 400&nbsp;km.
+     A wide view also relaxes the pointing-accuracy requirement (one-quarter of the field of view), which suited an attitude system that used only magnetorquers.</p>
+  <p>Instead of downlinking a full frame (about 1.4&nbsp;MB), the onboard software was designed to cut a 100&nbsp;&times;&nbsp;100&nbsp;km slice around the requested location, under 250&nbsp;KB, to fit the downlink budget.</p>
+  <div class="gallery three even">
+    <figure><img src="../images/projects/cubesat-3u-payload.jpg" alt="Nadir face of the CubeSat showing three camera boards, the outer two angled outward" loading="lazy"><figcaption>The nadir (&minus;Z) face with all three cameras.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-camera-mount.jpg" alt="CAD model of the camera mount holding three camera boards, the outer two tilted outward" loading="lazy"><figcaption>Camera mount: the outer two cameras are tilted 10&deg; outward.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-simulated.jpg" alt="Simulated satellite image of the Toronto shoreline at about 100 m resolution" title="Contains modified Copernicus Sentinel data." loading="lazy"><figcaption>Simulated camera output over Toronto.</figcaption></figure>
+  </div>
+
+  <h2>Mechanical layout and assembly</h2>
+  <p>I designed the internal layout to fit every subsystem inside the standard 3U envelope (100&nbsp;&times;&nbsp;100&nbsp;&times;&nbsp;340.5&nbsp;mm), and planned the assembly as a sequence of sub-assemblies that build up into the full spacecraft.</p>
+  <div class="gallery">
+    <figure class="wide"><img src="../images/projects/cubesat-3u-drawing.jpg" alt="Engineering drawing of the 3U CubeSat with overall dimensions and tolerances" loading="lazy"><figcaption>Overall drawing with the 3U envelope dimensions and tolerances.</figcaption></figure>
+    <figure class="wide"><img src="../images/projects/cubesat-3u-assembly.jpg" alt="Six-step assembly sequence from ACS and magnetorquers to the full spacecraft" loading="lazy"><figcaption>Assembly plan, built up from sub-assemblies.</figcaption></figure>
+  </div>
+
+  <h2>Structural analysis</h2>
+  <p>I ran finite element analysis on the structure to check it against the launch requirements, using a factor of safety of 2:</p>
+  <ul>
+    <li><strong>12&nbsp;g quasi-static loads</strong> in each direction: the highest stress was 34.6&nbsp;MPa in the aluminum 6061-T6 frame, leaving a margin of safety on yield of at least 3.99.</li>
+    <li><strong>Random vibration</strong> at the deployer interface: the highest stress was 49.1&nbsp;MPa, with a minimum margin of safety on yield of 2.81.</li>
+    <li><strong>Normal modes:</strong> the first mode was 286&nbsp;Hz, well above the 90&nbsp;Hz requirement.</li>
+    <li><strong>Mass:</strong> 2.39&nbsp;kg, or 2.63&nbsp;kg with a 10% wiring allowance, under the 4.0&nbsp;kg limit.</li>
+  </ul>
+  <h3>Static analysis under 12&nbsp;g</h3>
+  <div class="gallery three">
+    <figure><video src="../images/projects/cubesat-3u-static-px.mp4" poster="../images/projects/cubesat-3u-static-px.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the +X direction"></video><figcaption>12&nbsp;g in X.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-py.mp4" poster="../images/projects/cubesat-3u-static-py.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the +Y direction"></video><figcaption>12&nbsp;g in Y.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-static-pz.mp4" poster="../images/projects/cubesat-3u-static-pz.jpg" autoplay muted loop playsinline aria-label="Animated static stress result under 12 g in the +Z direction"></video><figcaption>12&nbsp;g in Z.</figcaption></figure>
+  </div>
+  <h3>Normal modes</h3>
+  <div class="gallery three">
+    <figure><video src="../images/projects/cubesat-3u-mode1.mp4" poster="../images/projects/cubesat-3u-mode1.jpg" autoplay muted loop playsinline aria-label="Animated mode 1 shape of the structure at 286 Hz"></video><figcaption>Mode 1: 286&nbsp;Hz.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-mode2.mp4" poster="../images/projects/cubesat-3u-mode2.jpg" autoplay muted loop playsinline aria-label="Animated mode 2 shape of the structure at 340 Hz"></video><figcaption>Mode 2: 340&nbsp;Hz.</figcaption></figure>
+    <figure><video src="../images/projects/cubesat-3u-mode3.mp4" poster="../images/projects/cubesat-3u-mode3.jpg" autoplay muted loop playsinline aria-label="Animated mode 3 shape of the structure at 472 Hz"></video><figcaption>Mode 3: 472&nbsp;Hz.</figcaption></figure>
+  </div>
+
+  <h2>Thermal analysis</h2>
+  <p>I also ran the spacecraft&rsquo;s thermal analysis in two worst cases at 400&nbsp;km, using each component&rsquo;s heat load and duty cycle:</p>
+  <ul>
+    <li><strong>Hot case</strong> (maximum beta angle of 75&deg;, all components running, 2.61&nbsp;W average): every component stayed well below its operating limit. The warmest was the on-board computer at 36&nbsp;&deg;C against a 70&nbsp;&deg;C limit.</li>
+    <li><strong>Cold case</strong> (beta angle of 0&deg;, minimum power, 1.74&nbsp;W average): the boards stayed between &minus;19 and &minus;28&nbsp;&deg;C, within their &minus;40&nbsp;&deg;C limits.
+        The cameras reached &minus;30&nbsp;&deg;C, below their &minus;20&nbsp;&deg;C operating limit. They are switched off in this case, and their survival limit was still to be confirmed at the design review.</li>
+  </ul>
+  <div class="gallery">
+    <figure><img src="../images/projects/cubesat-3u-thermal-hot.jpg" alt="Hot case thermal result with temperatures from 9.5 to 36 degrees C" loading="lazy"><figcaption>Hot case: 9.5 to 36&nbsp;&deg;C.</figcaption></figure>
+    <figure><img src="../images/projects/cubesat-3u-thermal-cold.jpg" alt="Cold case thermal result with temperatures from minus 34.7 to minus 13 degrees C" loading="lazy"><figcaption>Cold case: &minus;34.7 to &minus;13&nbsp;&deg;C.</figcaption></figure>
+  </div>
+
+  <h2>My role</h2>
+  <p><strong>Mechanical team lead (2018&ndash;2022):</strong></p>
+  <ul>
+    <li>Designed the CubeSat's internal layout and assembly plans.</li>
+    <li>Laid out the three-camera Earth-observation payload.</li>
+    <li>Ran the structural and thermal finite element analysis.</li>
+    <li>Prepared the mechanical design for the Critical Design Review.</li>
+  </ul>
+  <p><strong>President (2020&ndash;2022):</strong></p>
+  <ul>
+    <li>Led club operations along with the optics and mechanical subsystems.</li>
+    <li>Wrote onboarding documents so knowledge wasn't lost as the executive team turned over every one to two years.</li>
+    <li>Taught other students CAD and FEA through workshops.</li>
+  </ul>
+
+  <div class="next-prev">
+    <a href="satellite-tracking-labview.html">&larr; Ground-Station Satellite Tracking Software</a>
+    <a href="hybrid-rocket-engine.html">500&nbsp;N Hybrid Rocket Engine &rarr;</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span>© Ariel Tabak</span>
+  <span class="links">
+    <a href="../Ariel_Tabak_Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
+    <a href="mailto:arieltabak@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ariel-tabak/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/arltabak" target="_blank" rel="noopener">GitHub</a>
+  </span>
+</div></footer>
+<script src="../assets/lightbox.js?v=4" defer></script>
+<script src="../assets/theme.js?v=1" defer></script>
+<script src="../assets/search.js?v=1" defer></script>
+</body>
+</html>

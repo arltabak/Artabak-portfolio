@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indoor CO2 Monitor | Ariel Tabak</title>
+<meta name="description" content="A 3D printed indoor CO2 monitor with an e-paper screen, built on an ESP32 and connected to Home Assistant.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=27">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Ariel Tabak</a>
+  <nav class="nav">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../notes.html">Notes</a>
+    <a href="../index.html#about">About</a>
+    <a href="../Ariel_Tabak_Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<div class="construction" role="note"><strong>Under construction.</strong> This page is being written. Check back soon.</div>
+<div class="project-head">
+  <a class="back" href="../projects.html#personal">&larr; All projects</a>
+  <h1>Indoor CO2 Monitor</h1>
+  <p class="summary">A 3D printed CO2 monitor with an e-paper screen and a status light, connected to my Home Assistant server. Testing the capabilities of AI-assisted CAD, electronics, and other engineering disciplines.</p>
+  <div class="meta">
+    <span><strong>When:</strong> Fall 2026</span>
+    <span><strong>Context:</strong> Personal project</span>
+    <span><strong>Status:</strong> First working prototype</span>
+  </div>
+  <span class="tag">3D printing</span><span class="tag">CAD</span><span class="tag">FEA</span><span class="tag">ESP32</span><span class="tag">ESPHome</span><span class="tag">Home Assistant</span><span class="tag">Electronics</span><span class="tag">AI</span>
+</div>
+
+<div class="hero-pair">
+  <figure><img src="../images/projects/co2-monitor-hero.jpg" alt="CAD render of the white enclosure with four black buttons on the left and an e-paper screen on the right" loading="lazy"><figcaption>CAD render of the front.</figcaption></figure>
+  <figure><img src="../images/projects/co2-monitor-photo-601ppm.jpg" style="object-position: 27% 50%" alt="Photo of the finished monitor held in one hand, its screen showing a smiling face and 601 ppm, with a green status light below" loading="lazy"><figcaption>The finished monitor, reading 601&nbsp;ppm with a green status light.</figcaption></figure>
+</div>
+<div class="hero-pair">
+  <figure><img src="../images/projects/co2-monitor-inside.jpg" alt="CAD render of the back with the cover removed, showing the perfboard, its wiring and the CO2 sensor" loading="lazy"><figcaption>CAD render of the back, with the cover off.</figcaption></figure>
+  <figure><img src="../images/projects/co2-monitor-photo-inside.jpg" alt="Photo of the same view of the real monitor, with yellow, blue, red and black wires on a green perfboard" loading="lazy"><figcaption>The same view of the real one, after wiring.</figcaption></figure>
+</div>
+
+<article class="prose">
+  <h2>Features</h2>
+  <ul>
+    <li>Status light and on-screen face showing whether CO2 is excellent, good, normal, poor or extreme, plus device status (Wi-Fi, Home Assistant connection, pending updates).</li>
+    <li>Weekly graph of CO2 levels.</li>
+    <li>Partial and full refresh control, to make the e-paper panel last as long as possible.</li>
+    <li>Home Assistant integration over Wi-Fi for data monitoring, screen refresh and light control.</li>
+    <li>Setup and settings through a web portal. On first use it creates its own Wi-Fi network.</li>
+    <li>Day and night modes that change the refresh rate and turn the light off during set hours.</li>
+    <li>Settings and info screen with the last calibration, current network, screen wear and more.</li>
+  </ul>
+  <figure class="inline-fig"><img src="../images/projects/co2-monitor-photo-status.jpg" alt="Photo of the monitor showing its device status screen: Wi-Fi signal, IP address (hidden), Home Assistant connection, uptime, firmware date, calibration and display wear" loading="lazy"><figcaption>The device status screen (IP address hidden).</figcaption></figure>
+
+  <h2>How it works</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Sensirion SCD30</td><td>Measures CO2, temperature and humidity. Mounted on a breakout board and connected with a plug-in cable.</td></tr>
+      <tr><td>ESP32-WROOM-32E</td><td>Freenove development board running ESPHome firmware.</td></tr>
+      <tr><td>2.7&Prime; e-paper</td><td>Waveshare display board, 264 &times; 176 pixels, with four buttons.</td></tr>
+      <tr><td>RGBW LED</td><td>Single NeoPixel behind a thin section of the front wall.</td></tr>
+      <tr><td>5 &times; 7 cm perfboard</td><td>Carries the ESP32 and the display connector, wired with 22 AWG solid core wire.</td></tr>
+      <tr><td>Enclosure</td><td>White PETG with black PLA buttons, held together with M2 and M3 screws in brass heat-set inserts.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gallery">
+    <figure><img src="../images/projects/co2-monitor-explode.jpg" alt="Exploded CAD view showing the front shell, display board, perfboard with ESP32, CO2 sensor and back cover" loading="lazy"><figcaption>Exploded view, front to back: shell, display, perfboard and ESP32, CO2 sensor, back cover.</figcaption></figure>
+    <figure><img src="../images/projects/co2-monitor-photo-assembly.jpg" alt="Photo of the soldered perfboard and display board sitting inside the front shell" loading="lazy"><figcaption>Assembly: the display and soldered perfboard going into the shell.</figcaption></figure>
+  </div>
+
+  <h2>Design notes</h2>
+  <ul>
+    <li><a href="../notes/co2-monitor-with-ai.html">Building a CO2 monitor with AI</a></li><li><a href="../notes/ai-3d-modelling.html">3D modelling with AI</a></li><li><a href="../notes/ai-fea.html">FEA with AI</a></li><li><a href="../notes/ai-firmware.html">Firmware with AI</a></li><li><a href="../notes/ai-home-assistant.html">Home Assistant and ESPHome</a></li><li><a href="../notes/ai-wiring.html">Wiring and perfboard design</a></li>
+  </ul>
+
+  <h2>Next steps</h2>
+  <p>I&rsquo;m hoping to make a better version, with manufactured PCBs, a smaller form factor, and maybe even battery power.</p>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span>© Ariel Tabak</span>
+  <span class="links">
+    <a href="../Ariel_Tabak_Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
+    <a href="mailto:arieltabak@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ariel-tabak/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/arltabak" target="_blank" rel="noopener">GitHub</a>
+  </span>
+</div></footer>
+<script src="../assets/lightbox.js?v=4" defer></script>
+<script src="../assets/theme.js?v=1" defer></script>
+<script src="../assets/search.js?v=1" defer></script>
+</body>
+</html>
