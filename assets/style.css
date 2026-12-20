@@ -407,3 +407,5 @@ a.tag-link:hover, .tag-link:hover { background: var(--accent); color: #fff; text
 .prose { max-width: none; }
 .prose > p, .prose > ul, .prose > ol, .prose > h2, .prose > h3, .prose > .note-box { max-width: 64rem; }
 .project-head .summary { max-width: 64rem; }
+/* Let gallery items stretch to fill the row (2 items = halves, 3 = thirds) */
+.gallery { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
