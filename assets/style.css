@@ -396,3 +396,8 @@ a.tag-link:hover, .tag-link:hover { background: var(--accent); color: #fff; text
 .series li[aria-current="page"] { color: var(--muted); }
 .series-foot { color: var(--muted); font-size: 0.92rem; }
 .hero-pair + .hero-pair { margin-top: 18px; }
+
+/* Four-up gallery (e.g. simulated vs. measured movement clips) */
+.gallery.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gallery.four figcaption { font-size: 0.78rem; }
+@media (max-width: 600px) { .gallery.four { grid-template-columns: repeat(2, 1fr); } }

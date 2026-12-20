@@ -41,35 +41,24 @@
 
 
 <article class="prose">
-  <h2>Results</h2>
+  <h2>The challenge</h2>
   <ul>
-    <li>A 14.36 &times; 8.66&nbsp;mm workspace (65.6&nbsp;mm&sup2;) from a robot measuring 37.88 &times; 20.54&nbsp;mm (CAD dimensions).</li>
-    <li>Compact: the workspace is about 1/8.5 of the area of the printed part itself (557.6&nbsp;mm&sup2;).</li>
-    <li>At 10&nbsp;Hz (ten full cycles of a path per second), the workspace shrinks to 12.06 &times; 6.80&nbsp;mm, and the robot follows trajectories spanning that range, better than simulation predicted.</li>
-    <li>Simulation captured the overall voltage-to-displacement trends but overestimated the workspace; generating trajectory inputs from measured workspace data produced a clear circular path.</li>
-    <li>After 10,000 forward-and-back cycles at 10&nbsp;Hz, the horizontal workspace changed by 0.8% (11.92 &rarr; 12.01&nbsp;mm), within measurement error.</li>
+    <li><strong>Manufacturing:</strong> mesoscale parts, millimeters in size with micron features, fall between machining and micro-fabrication. Methods like PC-MEMS work, but are slow to build and slow to revise.</li>
+    <li><strong>Actuation:</strong> piezoelectric bimorphs are fast, precise and compact, but only bend a fraction of a millimeter.</li>
   </ul>
 
-  <h2>Predicted vs. measured</h2>
-  <p>The first circle test used input voltages taken from the finite element model. The robot traced an ellipse instead: the model predicted a larger workspace than the real robot has, especially along the y-axis.
-     I rebuilt the inputs from the workspace grid measured on the robot itself, targeting a circle of 3.5&nbsp;mm radius. That version traced a clear circle and stayed stable at 10&nbsp;Hz, with only a slightly smaller path.</p>
-  <p><strong>Test conditions:</strong> both bimorphs driven between 0 and 148&nbsp;V through a high-voltage amplifier from Simulink and a Speedgoat real-time machine; end-effector motion tracked with a Chronos 2.1 high-speed camera and ProAnalyst; each trajectory run at 0.5, 2, 5 and 10&nbsp;Hz. All trajectories were run open-loop, with no position feedback.
-     The remaining differences are attributed mainly to hysteresis in the actuators and the flexible material.</p>
-  <div class="gallery">
-    <figure><img src="../images/projects/millimeter-scale-robot-circle-predicted.jpg" alt="Circle trajectory results using simulation-derived inputs, showing elliptical paths at 0.5 to 10 Hz over the workspace grid" loading="lazy"><figcaption>Inputs from the simulation: an ellipse, flattened in y. The straight line is the end effector moving from rest to the start of the path.</figcaption></figure>
-    <figure><img src="../images/projects/millimeter-scale-robot-circle-measured.jpg" alt="Circle trajectory results using inputs from the measured workspace grid, showing near-circular paths at 0.5 to 10 Hz" loading="lazy"><figcaption>Inputs from the measured workspace grid: a 3.5&nbsp;mm-radius circle, stable at 10&nbsp;Hz. The straight line is the end effector moving from rest to the start of the path.</figcaption></figure>
+  <h2>The idea</h2>
+  <p>Print the whole robot in one piece, with flexures in place of joints, and use a compliant transmission to turn each bimorph&rsquo;s small bend into large rotation.</p>
+  <div class="gallery three fit">
+    <figure><img src="../images/projects/millimeter-scale-robot-roadmap-actuator.jpg" alt="Render of a piezoelectric bimorph actuator" loading="lazy"><figcaption>1. Actuator</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-roadmap-transmission.jpg" alt="Render of the compliant transmission" loading="lazy"><figcaption>2. Transmission</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-roadmap-robot.jpg" alt="The printed parallel robot next to a Canadian dime" loading="lazy"><figcaption>3. Parallel robot</figcaption></figure>
   </div>
 
-  <h2>Motivation</h2>
-  <p>Small robots for tasks like pick-and-place and micro-positioning need precise, fast motion, but conventional robots rely on many assembled joints that are hard to build at the millimeter scale.
-     My Master's thesis set out to design a mesoscale parallel robot that could be 3D printed as a single part, using compliant flexure joints in place of pins and bearings, and driven by piezoelectric bimorph actuators.</p>
-
   <h2>My role</h2>
-  <p>This was my M.Sc. thesis in York University's Responsive Materials &amp; Robotics Laboratory, supervised by Dr. Ryan Orszulik. I took the robot from concept to working prototype:
-     characterizing the actuators, designing the transmission, building the kinematic and finite element models, designing the test rig, and running the experiments.</p>
-  <p class="skills-label"><strong>Skills</strong></p>
-  <ul class="skill-list">
-    <li>Finite element analysis (ABAQUS): static, modal and dynamic</li>
+  <p>My M.Sc. thesis in York University's Responsive Materials &amp; Robotics Laboratory, supervised by Dr. Ryan Orszulik. I took the robot from concept to working prototype.</p>
+  <ul>
+    <li>Finite element analysis (ABAQUS): static, modal and dynamic, including piezoelectric elements</li>
     <li>Kinematic modeling and parametric design</li>
     <li>3D printing and rapid prototyping (PolyJet)</li>
     <li>Real-time control and test (Simulink, Speedgoat)</li>
@@ -77,39 +66,93 @@
     <li>Fabrication, assembly and experimental testing</li>
   </ul>
 
-  <h2>Approach</h2>
+  <h2>1. The actuator</h2>
+  <p>I modeled the Thorlabs PB4NB2W bimorph in ABAQUS, then tested four of them with a laser displacement sensor.</p>
   <ul>
-    <li><strong>Actuators:</strong> modeled commercial piezoelectric bimorphs in ABAQUS and verified deflection and resonance against manufacturer specs and laser displacement measurements.</li>
-    <li><strong>Transmission:</strong> integrated a <a href="linear-to-rotary-transmission.html">compliant transmission</a> I designed to convert each actuator's sub-millimeter stroke into large rotation.</li>
-    <li><strong>Robot design:</strong> combined two 3R chains into a six-bar planar parallel robot, so two actuators control the end effector in X and Y.</li>
-    <li><strong>Modeling:</strong> built a simplified kinematic model to find the parameters that maximize workspace, then a full ABAQUS model including the actuators and transmissions to predict movements, workspace and resonant frequencies.</li>
-    <li><strong>Trajectory generation:</strong> mapped the workspace by sweeping a grid of input voltages, then built a transformation from desired end-effector positions to actuator voltages to drive paths such as a circle and the letter Y, using <a href="trajectory-generation-tools.html">MATLAB tools I wrote</a>.</li>
-    <li><strong>Fabrication:</strong> printed in flexible Agilus30 and rigid VeroWhite on an Objet Connex500 PolyJet printer, oriented so the critical flexures are built up in 28&nbsp;&micro;m layers through their thickness.</li>
-    <li><strong>Testing:</strong> drove the actuators from Simulink through a Speedgoat real-time machine and high-voltage amplifier, and tracked motion with a Chronos 2.1 high-speed camera and ProAnalyst.</li>
+    <li><strong>Resonance:</strong> predicted 353.6&nbsp;Hz; measured 366.5&ndash;374.4&nbsp;Hz.</li>
+    <li><strong>Stroke:</strong> measured 11&ndash;21% below the datasheet.</li>
   </ul>
+  <div class="gallery fit">
+    <figure><video src="../images/projects/millimeter-scale-robot-bimorph-fea.mp4" poster="../images/projects/millimeter-scale-robot-bimorph-fea.jpg" autoplay muted loop playsinline aria-label="ABAQUS animation of the bimorph deflecting"></video><figcaption>ABAQUS model.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-bimorph-setup.jpg" alt="Bimorph mounted on a micrometer stage with a laser displacement sensor" loading="lazy"><figcaption>Test setup.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-bimorph-displacement.jpg" alt="Plot of measured tip displacement against voltage for four bimorphs" loading="lazy"><figcaption>Measured displacement vs. voltage.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-bimorph-frequency.jpg" alt="Frequency response plot of a bimorph from 1 to 1000 Hz with a resonance peak near 370 Hz" loading="lazy"><figcaption>Measured frequency response.</figcaption></figure>
+  </div>
 
-  <h2>Design</h2>
-  <div class="gallery">
+  <h2>2. The transmission</h2>
+  <p>A one-piece flexure mechanism that turns each bimorph&rsquo;s push into up to about 29&deg; of rotation in each direction. <a href="linear-to-rotary-transmission.html">Full design story</a>.</p>
+  <div class="gallery fit">
+    <figure><video src="../images/projects/linear-to-rotary-transmission-motion.mp4" poster="../images/projects/linear-to-rotary-transmission-motion.jpg" autoplay muted loop playsinline aria-label="Video of a printed transmission rotating as it is pushed"></video><figcaption>Printed transmission in motion.</figcaption></figure>
+    <figure><img src="../images/projects/linear-to-rotary-transmission-results.jpg" alt="Plot of simulated and measured transmission rotation" loading="lazy"><figcaption>Simulated vs. measured rotation.</figcaption></figure>
+  </div>
+
+  <h2>3. Designing the robot</h2>
+  <p>Two transmissions drive a six-bar parallel robot, with flexures as the passive joints. A kinematic model set the bar lengths: the workspace is largest when both sets of bars are about equal.</p>
+  <div class="gallery three fit">
     <figure><img src="../images/projects/millimeter-scale-robot-schematic.jpg" alt="Six-bar linkage schematic with active and passive joints labeled" loading="lazy"><figcaption>Schematic of the parallel robot, showing its links and joints.</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-kinematics.mp4" poster="../images/projects/millimeter-scale-robot-kinematics.jpg" autoplay muted loop playsinline aria-label="Kinematic model of the six-bar robot moving between retraction and extension"></video><figcaption>Kinematic model.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-kinematic-workspace.jpg" alt="Contour plot of horizontal workspace against the lengths of the two rigid-bar sets" loading="lazy"><figcaption>Workspace vs. bar lengths.</figcaption></figure>
+  </div>
+  <p>A full ABAQUS model, including the actuators and transmissions, guided each revision: thicker and wider flexures against droop and torsion, lighter links near the end effector, and flexures encased in rigid material for a stronger bond.</p>
+  <div class="gallery fit">
+    <figure><video src="../images/projects/millimeter-scale-robot-fea.mp4" poster="../images/projects/millimeter-scale-robot-fea.jpg" autoplay muted loop playsinline aria-label="ABAQUS animation of the final robot design moving"></video><figcaption>Final design in ABAQUS.</figcaption></figure>
     <figure><img src="../images/projects/millimeter-scale-robot-movements.jpg" alt="Plot of the simulated workspace with eight basic movements overlaid" loading="lazy"><figcaption>Simulated workspace, with the eight basic movements overlaid.</figcaption></figure>
   </div>
 
-  <h2>Fabrication and testing</h2>
-  <div class="gallery">
-    <figure><img src="../images/projects/millimeter-scale-robot-printed.jpg" alt="Robot still covered in yellow support material next to a Canadian dime" loading="lazy"><figcaption>Fresh from the 3D printer, before the support material is cleaned off.</figcaption></figure>
+  <h2>4. Fabrication and testing</h2>
+  <p>Printed in one piece from rigid and flexible photopolymers, driven open-loop from Simulink through a Speedgoat real-time machine, and tracked with a high-speed camera.</p>
+  <div class="gallery three fit">
+    <figure><img src="../images/projects/millimeter-scale-robot-printed.jpg" alt="Robot still covered in yellow support material next to a Canadian dime" loading="lazy"><figcaption>Fresh from the printer, before support removal.</figcaption></figure>
     <figure><img src="../images/projects/millimeter-scale-robot-rig.jpg" alt="Labeled photo of the robot on its test rig: compliant joints, rigid links, end effector, compliant transmission and piezoelectric actuator" loading="lazy"><figcaption>The robot on its test rig.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-setup.jpg" alt="Test bench with the high-speed camera above the robot and actuator mounts" loading="lazy"><figcaption>Test bench and high-speed camera.</figcaption></figure>
+  </div>
+
+  <h2>5. Results</h2>
+  <h3>Simulated vs. measured</h3>
+  <p>The printed robot made every basic movement the model predicted, with a smaller range.</p>
+  <div class="gallery four fit">
+    <figure><video src="../images/projects/millimeter-scale-robot-sim-forward.mp4" poster="../images/projects/millimeter-scale-robot-sim-forward.jpg" autoplay muted loop playsinline aria-label="Simulated forward movement of the robot in ABAQUS"></video><figcaption>Simulated: forward</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-sim-up.mp4" poster="../images/projects/millimeter-scale-robot-sim-up.jpg" autoplay muted loop playsinline aria-label="Simulated up movement of the robot in ABAQUS"></video><figcaption>Simulated: up</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-sim-forward-up.mp4" poster="../images/projects/millimeter-scale-robot-sim-forward-up.jpg" autoplay muted loop playsinline aria-label="Simulated forward and up movement of the robot in ABAQUS"></video><figcaption>Simulated: forward and up</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-sim-backward-down.mp4" poster="../images/projects/millimeter-scale-robot-sim-backward-down.jpg" autoplay muted loop playsinline aria-label="Simulated backward and down movement of the robot in ABAQUS"></video><figcaption>Simulated: backward and down</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-exp-forward.mp4" poster="../images/projects/millimeter-scale-robot-exp-forward.jpg" autoplay muted loop playsinline aria-label="High-speed video of the printed robot moving forward"></video><figcaption>Measured: forward</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-exp-up.mp4" poster="../images/projects/millimeter-scale-robot-exp-up.jpg" autoplay muted loop playsinline aria-label="High-speed video of the printed robot moving up"></video><figcaption>Measured: up</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-exp-forward-up.mp4" poster="../images/projects/millimeter-scale-robot-exp-forward-up.jpg" autoplay muted loop playsinline aria-label="High-speed video of the printed robot moving forward and up"></video><figcaption>Measured: forward and up</figcaption></figure>
+    <figure><video src="../images/projects/millimeter-scale-robot-exp-backward-down.mp4" poster="../images/projects/millimeter-scale-robot-exp-backward-down.jpg" autoplay muted loop playsinline aria-label="High-speed video of the printed robot moving backward and down"></video><figcaption>Measured: backward and down</figcaption></figure>
+  </div>
+  <p>Mapping a grid of input voltages showed the model captured the trends but overestimated the workspace: the robot reached about 45% of the predicted area.</p>
+  <div class="gallery fit">
+    <figure><img src="../images/projects/millimeter-scale-robot-workspace-sim.jpg" alt="Simulated workspace grid of end-effector positions" loading="lazy"><figcaption>Simulated workspace.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-workspace-measured.jpg" alt="Measured workspace grid of end-effector positions" loading="lazy"><figcaption>Measured workspace.</figcaption></figure>
+  </div>
+
+  <h3>Trajectories</h3>
+  <p>Inputs taken from the model drew an ellipse instead of a circle. Rebuilding them from the measured workspace, with <a href="trajectory-generation-tools.html">MATLAB tools I wrote</a>, gave a clean circle, stable up to 10&nbsp;Hz, with no change in performance after 10,000 cycles.</p>
+  <div class="gallery fit">
+    <figure><img src="../images/projects/millimeter-scale-robot-circle-predicted.jpg" alt="Circle trajectory results using simulation-derived inputs, showing elliptical paths at 0.5 to 10 Hz over the workspace grid" loading="lazy"><figcaption>Inputs from the model: an ellipse.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-circle-measured.jpg" alt="Circle trajectory results using inputs from the measured workspace grid, showing near-circular paths at 0.5 to 10 Hz" loading="lazy"><figcaption>Inputs from the measured workspace: a circle, stable to 10&nbsp;Hz. (The straight line is the move from rest to the start of the path.)</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-trace-measured.jpg" alt="Measured workspace-trace paths at 0.5, 2, 5 and 10 Hz" loading="lazy"><figcaption>Workspace trace, 0.5&ndash;10&nbsp;Hz.</figcaption></figure>
+    <figure><img src="../images/projects/millimeter-scale-robot-letter-y-measured.jpg" alt="Measured letter Y paths at 0.5, 2, 5 and 10 Hz" loading="lazy"><figcaption>Letter Y, 0.5&ndash;10&nbsp;Hz.</figcaption></figure>
   </div>
 
   <h2>In motion</h2>
-  <div class="gallery three">
+  <div class="gallery">
+    <figure class="wide"><video src="../images/projects/millimeter-scale-robot-thank-you.mp4" poster="../images/projects/millimeter-scale-robot-thank-you.jpg" autoplay muted loop playsinline aria-label="High-speed videos of the robot writing the letters T, H, A, N, K, Y, O, U, with the end-effector path drawn in red"></video><figcaption>Writing &ldquo;THANK YOU&rdquo;, one letter per clip (O and Y sped up), from the end of my thesis defense.</figcaption></figure>
+  </div>
+  <div class="gallery fit">
     <figure><video src="../images/projects/millimeter-scale-robot-trace.mp4" poster="../images/projects/millimeter-scale-robot-trace.jpg" autoplay muted loop playsinline aria-label="The robot tracing the outline of its workspace"></video><figcaption>Workspace trace at 0.5&nbsp;Hz (real speed).</figcaption></figure>
     <figure><video src="../images/projects/millimeter-scale-robot-letter-y.mp4" poster="../images/projects/millimeter-scale-robot-letter-y.jpg" autoplay muted loop playsinline aria-label="The robot tracing the letter Y, slowed down"></video><figcaption>Letter Y at 10&nbsp;Hz, slowed to 0.1&times;.</figcaption></figure>
-    <figure><video src="../images/projects/millimeter-scale-robot-writing.mp4" poster="../images/projects/millimeter-scale-robot-writing.jpg" autoplay muted loop playsinline aria-label="The robot tracing letters and shapes"></video><figcaption>Tracing letters and shapes, with the end-effector path shown in red.</figcaption></figure>
   </div>
 
-  <h2>What I learned</h2>
-  <p>Small misalignments when bonding the actuators to the transmissions reduced the robot&rsquo;s workspace.
-     The next steps I identified were adding sensors for feedback control at higher frequencies, compensating for hysteresis, tuning the stiffness of the flexible sections with photopolymer blends, and using soluble support material to cut cleaning time in each design cycle.</p>
+  <h2>Conclusions and next steps</h2>
+  <p>A transmission and robot printed in one piece, moving close to simulation and following paths at 10&nbsp;Hz. The biggest gaps were the material model and alignment during assembly.</p>
+  <ul>
+    <li>Model the viscoelastic flexible material, and add measured bimorph data and hysteresis to the simulations.</li>
+    <li>Reduce alignment error during assembly and testing.</li>
+    <li>Add vision-based feedback control.</li>
+    <li>Tune material stiffness with photopolymer blends, and use soluble support to cut cleaning time.</li>
+    <li>Apply the transmission to other robots, such as a 3RRR planar or delta robot.</li>
+  </ul>
 
   <div class="pubs">
     <h2>Publications</h2>
