@@ -401,3 +401,9 @@ a.tag-link:hover, .tag-link:hover { background: var(--accent); color: #fff; text
 .gallery.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .gallery.four figcaption { font-size: 0.78rem; }
 @media (max-width: 600px) { .gallery.four { grid-template-columns: repeat(2, 1fr); } }
+
+/* Project pages: use the full content width on desktop. Galleries span the column;
+   running text is capped a little wider than before so lines stay readable. */
+.prose { max-width: none; }
+.prose > p, .prose > ul, .prose > ol, .prose > h2, .prose > h3, .prose > .note-box { max-width: 64rem; }
+.project-head .summary { max-width: 64rem; }
